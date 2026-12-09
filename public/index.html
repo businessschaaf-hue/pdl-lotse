@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDL-Lotse Stellenvergleich</title>
+<meta name="claude:search" content="Landingpage eines Vergleichsportals für Pflegedienstleitungen (PDL), die eine neue Stelle suchen. Besucher geben Wunschort, Wünsche und Telefonnummer an und sehen sofort live gesuchte PDL-Stellen, sortiert nach Passung, Google-Bewertung und Gehalt, mit Links zu Anzeige und Arbeitgeber-Webseite. Kräftiges Beerenrot mit Weiß, Stil eines Job- oder Preisvergleichsportals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: landing page for tired, experienced nursing managers; warm, direct, no hype
+   IDEA a comparison-portal results page: search bar, ranked job list, filters, then the sign-up
+   PICTURE the live comparison table of PDL jobs (stars, salary bar, conditions, website) under the search bar
+   COLOUR berry #b0174f field, white ground, blush #fde8ee support, sun yellow #ffc93c for stars and the key button
+   TYPE Outfit 800 display + Source Sans 3 text
+   LAYOUT laptop: title across the top of the berry band, search bar, full-width table; phone: title, search, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d12);--ink:light-dark(#1d1218,#f6ecf0);--mut:light-dark(#6b5560,#c3aab5);--berry:light-dark(#b0174f,#8e123f);--berry2:light-dark(#8a0f3c,#6d0d30);--blush:light-dark(#fde8ee,#2a141d);--card:light-dark(#ffffff,#21131a);--line:light-dark(#ecd6de,#3e2430);--sun:#ffc93c;--ok:light-dark(#137a4b,#5fd39b);--no:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:21px;line-height:1.2}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--berry2);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font:800 22px Outfit,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.9}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:700 17px "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none;background:var(--sun);color:#2a1700}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-within,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.hero{background:var(--berry);color:#fff}
+.hero h1{font-size:clamp(34px,5.2vw,58px);max-width:26ch}
+.hero .lead{margin:16px 0 26px;color:#ffe6ee;max-width:72ch}
+.search{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;background:#fff;color:#1d1218;padding:10px;border-radius:18px;box-shadow:0 10px 0 var(--berry2)}
+.search label{display:flex;flex-direction:column;padding:4px 10px;font-size:13px;font-weight:700;color:#6b5560}
+.search input,.search select{border:0;font:600 17px "Source Sans 3",sans-serif;padding:4px 0;background:transparent;color:#1d1218;width:100%}
+.search .btn{height:100%;min-height:56px}
+.res{margin-top:34px;background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgb(60 0 20 / .25)}
+.reshead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line)}
+.reshead strong{font:700 19px Outfit,sans-serif;margin-right:auto}
+.sorts{display:flex;gap:6px;flex-wrap:wrap}
+.sorts button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.sorts button[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
+.row{display:grid;grid-template-columns:44px minmax(0,2.1fr) minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.8fr) auto;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.rank{font:800 26px Outfit,sans-serif;color:var(--berry)}
+.who b{display:block;font-size:18px}
+.who span,.small{font-size:14px;color:var(--mut)}
+.match{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;background:var(--blush);color:var(--berry);padding:2px 8px;border-radius:999px}
+:root[data-theme=dark] .match{color:#ff9cbc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .match{color:#ff9cbc}}
+.stars{color:var(--sun);letter-spacing:1px;font-size:18px;white-space:nowrap}
+.stars i{color:var(--line);font-style:normal}
+.sal{font-weight:700;white-space:nowrap}
+.bar{position:relative;height:8px;border-radius:4px;background:var(--blush);margin-top:6px}
+.bar span{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--berry)}
+.conds{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}
+.y{color:var(--ok)}.n{color:var(--no)}.p{color:var(--mut)}
+.web{font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid var(--berry);color:var(--berry);white-space:nowrap;text-decoration:none}
+.note{padding:10px 20px;font-size:13px;color:var(--mut);background:var(--blush)}
+.pain{display:grid;gap:0;margin-top:30px;border-top:2px solid var(--ink)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.3fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pr ul{margin:0;padding-left:18px}
+.pr li{margin-bottom:6px}
+.pr .fix{background:var(--blush);border-radius:14px;padding:14px 16px}
+.pr .fix b{display:block;color:var(--berry);margin-bottom:4px}
+:root[data-theme=dark] .pr .fix b{color:#ff9cbc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pr .fix b{color:#ff9cbc}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step svg{width:64px;height:64px;margin-bottom:12px}
+.funnelband{background:var(--blush)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.form{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,34px);border:1px solid var(--line)}
+.prog{display:flex;gap:6px;margin-bottom:20px}
+.prog span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog span.on{background:var(--berry)}
+.fs{border:0;margin:0;padding:0;display:none}
+.fs.on{display:grid;gap:16px}
+.fs legend{font:700 24px Outfit,sans-serif;margin-bottom:6px;padding:0}
+.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.f input,.f select{font:16px "Source Sans 3",sans-serif;min-height:48px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-size:15px;font-weight:600}
+.chip input:checked+span{background:var(--berry);border-color:var(--berry);color:#fff}
+input[type=range]{width:100%;accent-color:var(--berry);min-height:32px}
+.salout{font:800 30px Outfit,sans-serif;color:var(--berry)}
+:root[data-theme=dark] .salout{color:#ff9cbc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .salout{color:#ff9cbc}}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--berry)}
+.nav2{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.err{color:var(--no);font-size:14px;min-height:1.2em;margin:0}
+.done{display:none;text-align:left}
+.done.on{display:block}
+.done h3{font-size:28px;margin-bottom:10px}
+.summary{background:var(--blush);border-radius:14px;padding:14px 18px;margin:14px 0;font-size:15px}
+.trust{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.trust li{display:flex;gap:10px}
+.trust li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--berry) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.rhead{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.rhead .lead{margin:8px 0 0}
+.demo{background:var(--sun);color:#2a1700;border-radius:12px;padding:10px 16px;margin-bottom:16px;font-weight:600;font-size:15px}
+.loading{display:flex;align-items:center;gap:14px;padding:40px 20px;font:700 20px Outfit,sans-serif}
+.spin{width:28px;height:28px;border-radius:50%;border:4px solid var(--blush);border-top-color:var(--berry);animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.best{border:3px solid var(--berry);border-radius:22px;padding:clamp(18px,3vw,30px);background:var(--card);margin-bottom:18px;display:grid;gap:16px}
+.best .tag{justify-self:start;background:var(--berry);color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+.best h3{font-size:clamp(24px,3vw,32px)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px}
+.fact{background:var(--blush);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font:800 24px Outfit,sans-serif;white-space:nowrap}
+.fact span{font-size:14px;color:var(--mut)}
+.wl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.rlist{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rlist .row{grid-template-columns:44px minmax(0,2.2fr) minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.7fr) auto}
+.acts2{display:flex;flex-direction:column;gap:6px}
+.acts2 a{text-align:center}
+.web.solid{background:var(--berry);color:#fff}
+.rfoot{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:16px}
+.empty{padding:30px 20px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font:700 19px Outfit,sans-serif;cursor:pointer;min-height:32px}
+details p{margin:10px 0 0;max-width:70ch}
+.cta{background:var(--berry);color:#fff;text-align:left}
+.cta .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer{background:var(--berry2);color:#ffd9e5;font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:900px){.rlist .row{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr)}.acts2{flex-direction:row;flex-wrap:wrap;grid-column:2/-1}.row{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr)}.row .conds{grid-column:2/-1}.row .wcell{grid-column:2/-1}.row .salc{grid-column:2/-1}.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pr h3{grid-column:1/-1}.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.search label:first-child,.search .btn{grid-column:1/-1}.steps{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .wrap{flex-wrap:nowrap}nav .btn{min-height:42px;padding:0 14px;font-size:15px}}
+@media(max-width:600px){.rlist .row{grid-template-columns:30px minmax(0,1fr)}.row{grid-template-columns:30px minmax(0,1fr);gap:10px}.row>*{grid-column:2}.row .rank{grid-column:1;grid-row:1/span 2}.pr{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none}.row{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#ffc93c"/><path d="M13 5l3 8-3 8-3-8z" fill="#8a0f3c"/><circle cx="13" cy="13" r="2" fill="#fff"/></svg>PDL-Lotse</a>
+<div class="links"><a href="#vergleich">Vergleich</a><a href="#situation">Ihre Situation</a><a href="#ablauf">So funktioniert's</a><a href="#faq">Fragen</a></div>
+<a class="btn" href="#anfrage">Stellen finden</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+<h1>Die beste PDL-Stelle in Ihrer Region, verglichen statt zusammengeklickt.</h1>
+<p class="lead">Wir durchsuchen die Jobbörsen live nach PDL-Stellen an Ihrem Wunschort. Die Stelle, die am besten zu Ihren Wünschen, zur Google-Bewertung und zu Ihrem Gehaltswunsch passt, steht sofort ganz oben, mit Link zur Webseite des Arbeitgebers.</p>
+<form class="search" id="quick">
+<label for="q-ort">Wunschort oder PLZ<input id="q-ort" autocomplete="address-level2" placeholder="z. B. Hannover oder 30159" required></label>
+<label for="q-km">Umkreis<select id="q-km"><option>10 km</option><option selected>25 km</option><option>50 km</option><option>75 km</option></select></label>
+<label for="q-art">Bereich<select id="q-art"><option>Alle</option><option>Ambulant</option><option>Stationär</option><option>Tagespflege</option><option>Intensivpflege</option></select></label>
+<button class="btn" type="submit">Passende Stellen finden</button>
+</form>
+
+<div class="res" id="vergleich">
+<div class="reshead"><strong id="restitle">So sieht Ihr persönlicher Vergleich aus</strong>
+<div class="sorts" role="group" aria-label="Sortieren nach"><button type="button" data-s="match" aria-pressed="true">Passung</button><button type="button" data-s="rating" aria-pressed="false">Google-Bewertung</button><button type="button" data-s="max" aria-pressed="false">Gehalt</button></div></div>
+<div id="rows"></div>
+<div class="note">Beispielansicht mit erfundenen Arbeitgebern und Werten. Ihre echten Ergebnisse erscheinen sofort, nachdem Sie das Formular ausgefüllt haben.</div>
+</div>
+</div></header>
+
+<section class="band" id="situation"><div class="wrap">
+<h2>Sie wollen wechseln, aber nicht vom Regen in die Traufe.</h2>
+<p class="lead">Viele PDLs kündigen wegen der gleichen Probleme und finden sie bei der nächsten Stelle wieder. In einer Stellenanzeige steht davon nichts. Deshalb prüfen wir genau diese Punkte, bevor ein Angebot auf Ihrer Liste landet.</p>
+<div class="pain" id="pains"></div>
+</div></section>
+
+<section class="band" id="ablauf" style="padding-top:0"><div class="wrap">
+<h2>In drei Schritten zur Stelle, die zu Ihnen passt</h2>
+<div class="steps">
+<div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--blush)"/><path d="M32 14c-7 0-12 5-12 12 0 9 12 22 12 22s12-13 12-22c0-7-5-12-12-12z" fill="var(--berry)"/><circle cx="32" cy="26" r="5" fill="#fff"/></svg><h3>Wunschort und Wünsche angeben</h3><p>Region, Umkreis, Bereich, Gehaltsvorstellung und was an der nächsten Stelle unbedingt anders sein muss. Das dauert etwa eine Minute.</p></div>
+<div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--blush)"/><rect x="16" y="18" width="26" height="30" rx="4" fill="#fff" stroke="var(--berry)" stroke-width="3"/><path d="M21 27h16M21 33h16M21 39h10" stroke="var(--berry)" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="40" r="8" fill="none" stroke="var(--berry)" stroke-width="4"/><path d="M48 46l6 6" stroke="var(--berry)" stroke-width="4" stroke-linecap="round"/></svg><h3>Live-Suche in Sekunden</h3><p>Wir holen die aktuellen PDL-Anzeigen in Ihrer Region, lesen jeden Anzeigentext auf Ihre Wünsche hin und holen Google-Bewertung, Gehalt und Webseite dazu.</p></div>
+<div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--blush)"/><path d="M32 13l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L32 41.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="#ffc93c" stroke="var(--berry)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Die beste Stelle steht oben</h3><p>Sofort auf dieser Seite: die passendste Stelle zuerst, dann die nächstbeste, alle sortiert. Durch einzelne Stellenanzeigen müssen Sie nicht mehr klicken.</p></div>
+</div>
+</div></section>
+
+<section class="band funnelband" id="anfrage"><div class="wrap fgrid">
+<div>
+<h2>Sehen Sie jetzt Ihre passenden PDL-Stellen</h2>
+<p class="lead">Kostenlos und diskret. In etwa einer Minute ausgefüllt, die Ergebnisse erscheinen direkt hier auf der Seite.</p>
+<ul class="trust">
+<li>Ihr aktueller Arbeitgeber erfährt nichts von Ihrer Anfrage.</li>
+<li>Nur Angebote, die zu Region, Bereich und Gehaltswunsch passen.</li>
+<li>Google-Bewertung, Gehalt und Webseite jedes Arbeitgebers auf einen Blick.</li>
+<li>Sie entscheiden selbst, wo Sie sich bewerben.</li>
+</ul>
+</div>
+<div class="form">
+<form id="lead" novalidate>
+<div class="prog" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+<fieldset class="fs on" data-step="0">
+<legend>Wo möchten Sie arbeiten?</legend>
+<label class="f" for="ort">Wunschort oder PLZ<input id="ort" name="ort" autocomplete="address-level2" placeholder="z. B. Hannover oder 30159"></label>
+<div class="two">
+<label class="f" for="km">Umkreis<select id="km" name="km"><option>10 km</option><option selected>25 km</option><option>50 km</option><option>75 km</option></select></label>
+<label class="f" for="art">Bereich<select id="art" name="art"><option>Alle</option><option>Ambulant</option><option>Stationär</option><option>Tagespflege</option><option>Intensivpflege</option></select></label>
+</div>
+<label class="f" for="wann">Ab wann möchten Sie wechseln?<select id="wann" name="wann"><option>So bald wie möglich</option><option>In 1 bis 3 Monaten</option><option>In 3 bis 6 Monaten</option><option>Ich schaue mich erst einmal um</option></select></label>
+</fieldset>
+<fieldset class="fs" data-step="1">
+<legend>Was muss an der nächsten Stelle stimmen?</legend>
+<div class="chips" id="wish"></div>
+<div class="f">Gehaltswunsch (brutto im Monat, Vollzeit)
+<div class="salout" id="salout">5.200 €</div>
+<input type="range" id="gehalt" name="gehalt" min="3800" max="7500" step="100" value="5200" aria-label="Gehaltswunsch in Euro">
+<span class="small">Typische PDL-Gehälter liegen je nach Region, Träger und Größe etwa zwischen 4.200 und 6.500 €.</span></div>
+</fieldset>
+<fieldset class="fs" data-step="2">
+<legend>Fast geschafft: Wer sucht?</legend>
+<div class="two">
+<label class="f" for="vn">Vorname<input id="vn" name="vorname" autocomplete="given-name"></label>
+<label class="f" for="nn">Nachname<input id="nn" name="nachname" autocomplete="family-name"></label>
+</div>
+<label class="f" for="tel">Telefonnummer<input id="tel" name="telefon" type="tel" autocomplete="tel" placeholder="z. B. 0171 2345678"></label>
+<label class="f" for="mail">E-Mail (freiwillig)<input id="mail" name="email" type="email" autocomplete="email"></label>
+<label class="consent"><input type="checkbox" id="dsgvo" name="einwilligung">Ich bin einverstanden, dass meine Angaben gespeichert und genutzt werden, um mir passende Stellenangebote anzuzeigen und mich telefonisch oder per E-Mail dazu zu kontaktieren. Die Einwilligung kann ich jederzeit widerrufen.</label>
+</fieldset>
+<p class="err" id="err" role="alert"></p>
+<div class="nav2"><button type="button" class="btn ghost" id="back" hidden>Zurück</button><button type="submit" class="btn" id="next" style="margin-left:auto">Weiter</button></div>
+</form>
+</div>
+</div></section>
+
+<section class="band" id="ergebnisse" hidden><div class="wrap">
+<div class="rhead"><div><h2 id="rt">Ihre besten PDL-Stellen</h2><p class="lead" id="rsub"></p></div>
+<div class="sorts" role="group" aria-label="Ergebnisse sortieren nach" id="rsorts"><button type="button" data-k="score" aria-pressed="true">Beste Passung</button><button type="button" data-k="rating" aria-pressed="false">Google-Bewertung</button><button type="button" data-k="gehalt" aria-pressed="false">Gehalt</button><button type="button" data-k="nah" aria-pressed="false">Entfernung</button></div></div>
+<div class="demo" id="rdemo" hidden>Vorschau mit Beispieldaten: Auf dieser Vorschauseite ist keine Live-Suche möglich. Auf Ihrem eigenen Server erscheinen hier die echten Stellen.</div>
+<div class="loading" id="rload" hidden><span class="spin" aria-hidden="true"></span><span id="rloadt">Durchsuche Jobbörsen …</span></div>
+<div id="best"></div>
+<div class="rlist" id="rlist"></div>
+<div class="rfoot"><p class="small" id="rsrc"></p><button type="button" class="btn ghost" id="again">Suche anpassen</button></div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+<h2>Häufige Fragen</h2>
+<div style="margin-top:20px">
+<details><summary>Was kostet mich das?</summary><p>Für Pflegedienstleitungen ist der Vergleich kostenlos. Sie gehen keine Verpflichtung ein.</p></details>
+<details><summary>Erfährt mein jetziger Arbeitgeber davon?</summary><p>Nein. Wir geben Ihre Daten nicht an Arbeitgeber weiter, ohne dass Sie zustimmen. Sie entscheiden selbst, wo Sie sich bewerben.</p></details>
+<details><summary>Woher kommen die Stellenangebote?</summary><p>Live aus der Jobbörse der Bundesagentur für Arbeit, in der sehr viele Pflegeeinrichtungen inserieren, und aus weiteren angebundenen Jobbörsen. Anzeigen von Personalvermittlern und Zeitarbeit lassen wir weg, doppelte Anzeigen fassen wir zusammen.</p></details>
+<details><summary>Wie wird sortiert?</summary><p>Jede Stelle bekommt eine Passung von 0 bis 100 %. Am stärksten zählt, wie viele Ihrer Wünsche im Anzeigentext stehen. Dazu kommen die Google-Bewertung (viele Rezensionen zählen mehr als wenige), das Gehalt im Vergleich zu Ihrem Wunsch und die Entfernung. Die Stelle mit der höchsten Passung steht oben.</p></details>
+<details><summary>Wann sehe ich meine Ergebnisse?</summary><p>Sofort nach dem Absenden. Die Suche läuft live und dauert meist nur wenige Sekunden. Wenn Sie möchten, rufen wir Sie danach an und helfen bei der Bewerbung.</p></details>
+</div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+<h2 style="max-width:22ch">Ihre nächste Stelle soll die richtige sein.</h2>
+<a class="btn" href="#anfrage">Jetzt passende Stellen finden</a>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+<span>© <span id="yr"></span> PDL-Lotse · Stellenvergleich für Pflegedienstleitungen</span>
+<span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span>
+</div></footer>
+
+<script>
+{
+const API = "/api/search"; // Live-Suche auf dem eigenen Server (server.js)
+
+const jobs=[
+{who:"Ambulanter Pflegedienst",where:"8 km · ambulant · 32 Mitarbeitende",rating:4.7,reviews:63,min:5100,max:5800,c:{"Stellvertretung":"y","QM-System":"y","Digitale Doku":"y"},match:94},
+{who:"Seniorenzentrum",where:"14 km · stationär · 96 Plätze",rating:4.4,reviews:128,min:5400,max:6200,c:{"Stellvertretung":"y","QM-System":"y","Digitale Doku":"p"},match:88},
+{who:"Tagespflege",where:"5 km · teilstationär · 24 Plätze",rating:4.8,reviews:41,min:4600,max:5200,c:{"Stellvertretung":"p","QM-System":"y","Digitale Doku":"y"},match:81},
+{who:"Intensivpflege-WG",where:"22 km · außerklinische Intensivpflege",rating:3.9,reviews:27,min:5600,max:6400,c:{"Stellvertretung":"n","QM-System":"y","Digitale Doku":"y"},match:71}
+];
+const LO=4000,HI=7000;
+const eur=n=>n.toLocaleString("de-DE")+" €";
+const mark={y:["✓","y","vorhanden"],n:["✗","n","fehlt"],p:["◐","p","teilweise"]};
+const stars=r=>{const f=Math.round(r);return "★".repeat(f)+"<i>"+"★".repeat(5-f)+"</i>"};
+let sortKey="match";
+const rowsEl=document.getElementById("rows");
+function render(){
+  const list=[...jobs].sort((a,b)=>b[sortKey]-a[sortKey]);
+  rowsEl.innerHTML=list.map((j,i)=>`<div class="row">
+<div class="rank">${i+1}</div>
+<div class="who"><b>${j.who}</b><span>${j.where}</span><br><span class="match">${j.match} % Passung</span></div>
+<div><span class="stars" aria-label="${j.rating} von 5 Sternen">${stars(j.rating)}</span><div class="small">${j.rating.toLocaleString("de-DE")} · ${j.reviews} Google-Bewertungen</div></div>
+<div class="salc"><span class="sal">${eur(j.min)} – ${eur(j.max)}</span><div class="bar"><span style="left:${(j.min-LO)/(HI-LO)*100}%;width:${(j.max-j.min)/(HI-LO)*100}%"></span></div></div>
+<div class="conds">${Object.entries(j.c).map(([k,v])=>`<span class="${mark[v][1]}" title="${k}: ${mark[v][2]}">${mark[v][0]} ${k}</span>`).join("")}</div>
+<div class="wcell"><span class="web" role="link" aria-disabled="true" title="In der Beispielansicht ohne Link">Webseite ansehen</span></div>
+</div>`).join("");
+}
+document.querySelectorAll(".sorts button").forEach(b=>b.addEventListener("click",()=>{
+  sortKey=b.dataset.s;
+  document.querySelectorAll(".sorts button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  render();
+}));
+render();
+
+const pains=[
+{t:"Personal und Team",i:["Hohe Unzufriedenheit und Fluktuation im Team, oft nach Übergängen oder neuen Anforderungen","Keine belastbare Stellvertretung, Sie können nie wirklich abschalten","Offene Stellen und Überlastung, Sie springen ständig selbst in der Pflege ein"],f:"Wir achten auf geregelte Stellvertretung, die Personalsituation und wie lange Teams beim Arbeitgeber bleiben."},
+{t:"Organisation und Prozesse",i:["Fehlende Strukturen, die Sie als neue PDL erst aufbauen müssen","Unklare Zuständigkeiten und wenig Entscheidungsspielraum, weil alles zentral entschieden wird","Analoge Dokumentation, unklare Projektpläne, fehlende Schulungen"],f:"Wir prüfen, ob es digitale Dokumentation, klare Strukturen und echten Entscheidungsspielraum für die PDL gibt."},
+{t:"Kultur und Kommunikation",i:["Widerstand gegen Veränderung, wenn ohne Erklärung „durchgegriffen“ wird","Mitarbeitende wissen nicht, was sich ändert und warum","Klienten wandern bei Fusionen oder Umstrukturierungen ab"],f:"Bewertungen von Mitarbeitenden und Klienten zeigen, wie ein Arbeitgeber mit Wandel und Kommunikation umgeht."},
+{t:"Fachliches und Rechtliches",i:["Kein funktionierendes QM-System, unzureichende Qualitätskontrolle","Unklare Verantwortung bei Pflegefällen und Abrechnungen, die am Ende an Ihnen hängt"],f:"Wir achten auf ein bestehendes Qualitätsmanagement und klar geregelte Verantwortlichkeiten."},
+{t:"Ressourcen und Rückhalt",i:["Zu wenig fachliche oder administrative Unterstützung durch Geschäftsführung und Verwaltung","Kaum Budget für Personal, Qualität und Weiterbildung"],f:"Wir zeigen, wo Verwaltung, Geschäftsführung und Budget die PDL tragen, statt sie allein zu lassen."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("pains").innerHTML=pains.map(p=>`<div class="pr"><h3>${p.t}</h3><ul>${p.i.map(x=>`<li>${x}</li>`).join("")}</ul><div class="fix"><b>Das prüfen wir für Sie</b>${p.f}</div></div>`).join("");
+
+const wishes=["Geregelte Stellvertretung","Ausreichend Personal","Klare Zuständigkeiten","Echter Entscheidungsspielraum","Funktionierendes QM-System","Digitale Dokumentation","Rückhalt der Geschäftsführung","Budget für Weiterbildung","Keine Pflege-Einsätze nebenbei","Gute Google-Bewertungen","Dienstwagen","Teilzeit möglich"];
+document.getElementById("wish").innerHTML=wishes.map((w,i)=>`<label class="chip" for="w${i}"><input type="checkbox" id="w${i}" name="wunsch" value="${w}"><span>${w}</span></label>`).join("");
+
+const $=id=>document.getElementById(id);
+const g=$("gehalt");
+const upd=()=>{$("salout").textContent=eur(+g.value)};
+g.addEventListener("input",upd);upd();
+
+$("quick").addEventListener("submit",e=>{
+  e.preventDefault();
+  const o=$("q-ort").value.trim();
+  if(!o){$("q-ort").focus();return}
+  $("ort").value=o;$("km").value=$("q-km").value;$("art").value=$("q-art").value;
+  $("restitle").textContent="Beispiel: So sähe Ihr Vergleich für "+o+" aus";
+  go(1);
+  $("anfrage").scrollIntoView();
+});
+
+let step=0;
+const sets=[...document.querySelectorAll(".fs")];
+const bars=[...document.querySelectorAll(".prog span")];
+function go(n){
+  step=n;
+  sets.forEach((s,i)=>s.classList.toggle("on",i===n));
+  bars.forEach((b,i)=>b.classList.toggle("on",i<=n));
+  $("back").hidden=n===0;
+  $("next").textContent=n===2?"Passende Stellen anzeigen":"Weiter";
+  $("err").textContent="";
+}
+$("back").addEventListener("click",()=>go(step-1));
+function check(){
+  if(step===0&&!$("ort").value.trim())return["ort","Bitte geben Sie Ihren Wunschort oder Ihre PLZ an."];
+  if(step===2){
+    if(!$("vn").value.trim())return["vn","Bitte geben Sie Ihren Vornamen an."];
+    if(!/^[+0-9][0-9 ()\/-]{5,}$/.test($("tel").value.trim()))return["tel","Bitte geben Sie Ihre Telefonnummer an, dann zeigen wir Ihnen sofort Ihre Stellen."];
+    const m=$("mail").value.trim();
+    if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return["mail","Bitte prüfen Sie Ihre E-Mail-Adresse."];
+    if(!$("dsgvo").checked)return["dsgvo","Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu, damit wir Ihre Stellen anzeigen können."];
+  }
+  return null;
+}
+$("lead").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const bad=check();
+  if(bad){$("err").textContent=bad[1];$(bad[0]).focus();return}
+  if(step<2){go(step+1);return}
+  const d={ort:$("ort").value.trim(),umkreis:$("km").value,bereich:$("art").value,wechsel:$("wann").value,
+    wuensche:[...document.querySelectorAll("input[name=wunsch]:checked")].map(x=>x.value),
+    gehaltswunsch:+g.value,vorname:$("vn").value.trim(),nachname:$("nn").value.trim(),
+    email:$("mail").value.trim(),telefon:$("tel").value.trim(),einwilligung:true};
+  await runSearch(d);
+});
+const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):null;
+const bayes=gg=>gg&&gg.rating?(gg.rating*gg.count+40)/(gg.count+10):0;
+let results=[],rkey="score";
+const loadMsgs=["Durchsuche Jobbörsen …","Lese Anzeigentexte …","Prüfe Google-Bewertungen …","Sortiere nach Passung …"];
+async function runSearch(d){
+  $("next").disabled=true;$("next").textContent="Suche läuft …";
+  const sec=$("ergebnisse");sec.hidden=false;$("rdemo").hidden=true;$("best").innerHTML="";$("rlist").innerHTML="";$("rsrc").textContent="";
+  $("rt").textContent="Ihre Stellen werden gesucht";$("rsub").textContent="";
+  $("rload").hidden=false;let mi=0;$("rloadt").textContent=loadMsgs[0];
+  const tick=setInterval(()=>{mi=Math.min(mi+1,loadMsgs.length-1);$("rloadt").textContent=loadMsgs[mi]},1400);
+  sec.scrollIntoView();
+  let data=null,demo=false;
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...d,umkreis:parseInt(d.umkreis,10)})});
+    const ct=r.headers.get("content-type")||"";
+    if(!ct.includes("json"))throw new Error("kein JSON");
+    const j=await r.json();
+    if(!r.ok){clearInterval(tick);$("rload").hidden=true;sec.hidden=true;$("next").disabled=false;go(2);$("err").textContent=j.fehler||"Die Suche hat nicht geklappt.";$("anfrage").scrollIntoView();return}
+    data=j;
+  }catch(_){data=demoData(d);demo=true}
+  clearInterval(tick);$("rload").hidden=true;$("next").disabled=false;go(2);
+  $("rdemo").hidden=!demo;
+  results=data.ergebnisse||[];
+  rkey="score";setPressed();
+  $("rt").textContent=results.length?`${d.vorname}, das sind Ihre besten PDL-Stellen`:"Gerade keine passende PDL-Stelle gefunden";
+  $("rsub").textContent=results.length?`${results.length} ${results.length===1?"Stelle":"Stellen"} rund um ${data.ort} (${data.umkreis} km), sortiert nach Ihren Wünschen, Google-Bewertung und Gehalt.`:`Rund um ${data.ort} gibt es im Umkreis von ${data.umkreis} km gerade keine PDL-Anzeige. Vergrößern Sie den Umkreis oder versuchen Sie einen Nachbarort.`;
+  $("rsrc").textContent="Quellen: "+(data.quellen||[]).join(", ")+(data.googleAktiv?" · Bewertungen und Webseiten über Google Maps":"")+(data.warnungen&&data.warnungen.length?" · Hinweis: "+data.warnungen.join(", "):"")+" · Stand: "+new Date().toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"});
+  renderResults();
+}
+function sorted(){
+  const a=[...results];
+  if(rkey==="rating")a.sort((x,y)=>bayes(y.google)-bayes(x.google));
+  else if(rkey==="gehalt")a.sort((x,y)=>(y.gehalt?.max||0)-(x.gehalt?.max||0));
+  else if(rkey==="nah")a.sort((x,y)=>(x.entfernung??999)-(y.entfernung??999));
+  else a.sort((x,y)=>y.score-x.score);
+  return a;
+}
+function gStars(gg){
+  if(!gg||!gg.rating)return `<span class="small">Keine Google-Bewertung gefunden</span>`;
+  return `<span class="stars" aria-label="${esc(gg.rating)} von 5 Sternen">${stars(gg.rating)}</span><div class="small">${esc(gg.rating.toLocaleString("de-DE"))} · ${esc(gg.count)} Google-Bewertungen</div>`;
+}
+function salHtml(s){
+  if(!s)return `<span class="small">Gehalt nicht angegeben</span>`;
+  return `<span class="sal">${esc(eur(s.min))}${s.max>s.min?" – "+esc(eur(s.max)):""}</span><div class="small">${s.quelle==="Anzeige"?"laut Anzeige":esc(s.quelle)}</div>`;
+}
+function wishHtml(j){
+  const a=(j.gefunden||[]).map(w=>`<span class="y">✓ ${esc(w)}</span>`);
+  const b=(j.offen||[]).map(w=>`<span class="p">– ${esc(w)}</span>`);
+  const extra=[j.tarif?`<span class="y">✓ Tarif erwähnt</span>`:"",j.unbefristet?`<span class="y">✓ Unbefristet</span>`:""].filter(Boolean);
+  return [...a,...extra,...b].join("")||`<span class="small">Keine besonderen Wünsche gewählt</span>`;
+}
+function links(j,cls){
+  const w=safeUrl(j.webseite),a=safeUrl(j.anzeigeUrl);
+  return (w?`<a class="web ${cls}" href="${esc(w)}" target="_blank" rel="noopener">Webseite</a>`:"")+(a?`<a class="web" href="${esc(a)}" target="_blank" rel="noopener">Zur Anzeige</a>`:"");
+}
+const where=j=>[j.ort,j.entfernung!=null?j.entfernung+" km":"",j.typ].filter(Boolean).join(" · ");
+function renderResults(){
+  const list=sorted();
+  if(!list.length){$("best").innerHTML="";$("rlist").hidden=false;$("rlist").innerHTML=`<div class="empty">Keine Treffer. Passen Sie Umkreis oder Ort an.</div>`;return}
+  const b=list[0],gr=b.google&&b.google.rating;
+  $("best").innerHTML=`<article class="best"><span class="tag">${rkey==="score"?"Beste Übereinstimmung":"Platz 1"}</span>
+<div><h3>${esc(b.titel)}</h3><div class="small" style="font-size:16px">${esc(b.firma)} · ${esc(where(b))}</div></div>
+<div class="facts"><div class="fact"><b>${esc(b.score)} %</b><span>Passung zu Ihren Angaben</span></div>
+<div class="fact"><b>${gr?esc(b.google.rating.toLocaleString("de-DE"))+" ★":"–"}</b><span>${gr?esc(b.google.count)+" Google-Bewertungen":"Keine Google-Bewertung"}</span></div>
+<div class="fact"><b>${b.gehalt?esc(eur(b.gehalt.max)):"–"}</b><span>${b.gehalt?(b.gehalt.max>b.gehalt.min?"Spanne ab "+esc(eur(b.gehalt.min)):"brutto im Monat"):"Gehalt nicht angegeben"}</span></div>
+<div class="fact"><b>${b.entfernung!=null?esc(b.entfernung)+" km":"–"}</b><span>Entfernung</span></div></div>
+<div class="wl">${wishHtml(b)}</div>
+<div class="acts">${links(b,"solid")}</div></article>`;
+  $("rlist").innerHTML=list.slice(1).map((j,i)=>`<div class="row">
+<div class="rank">${i+2}</div>
+<div class="who"><b>${esc(j.titel)}</b><span>${esc(j.firma)} · ${esc(where(j))}</span><br><span class="match">${esc(j.score)} % Passung</span></div>
+<div>${gStars(j.google)}</div>
+<div class="salc">${salHtml(j.gehalt)}</div>
+<div class="conds">${wishHtml(j)}</div>
+<div class="acts2">${links(j,"")}</div></div>`).join("");
+  $("rlist").hidden=list.length<2;
+}
+function setPressed(){document.querySelectorAll("#rsorts button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===rkey?"true":"false"))}
+document.querySelectorAll("#rsorts button").forEach(bt=>bt.addEventListener("click",()=>{rkey=bt.dataset.k;setPressed();renderResults()}));
+function demoData(d){
+  const w=d.wuensche;
+  const mk=(titel,firma,ent,typ,r,c,min,max,share,score,web)=>{const n=Math.round(w.length*share);return {titel,firma,ort:d.ort,entfernung:ent,typ,google:r?{rating:r,count:c}:null,gehalt:min?{min,max,quelle:"Anzeige"}:null,gefunden:w.slice(0,n),offen:w.slice(n),score,tarif:score>80,unbefristet:true,webseite:web?"https://example.com":null,anzeigeUrl:"https://example.com"}};
+  return {ort:d.ort,umkreis:parseInt(d.umkreis,10),quellen:["Beispieldaten"],googleAktiv:false,warnungen:[],ergebnisse:[
+    mk("Pflegedienstleitung (m/w/d)","Ambulanter Pflegedienst (Beispiel)",8,"Ambulant",4.7,63,5100,5800,.8,92,true),
+    mk("Pflegedienstleitung (w/m/d) in Vollzeit","Seniorenzentrum (Beispiel)",14,"Stationär",4.4,128,5400,6200,.6,86,true),
+    mk("PDL für unsere Tagespflege","Tagespflege (Beispiel)",5,"Tagespflege",4.8,41,4600,5200,.5,79,false),
+    mk("Pflegedienstleitung Intensivpflege","Intensivpflege-WG (Beispiel)",22,"Intensivpflege",3.9,27,5600,6400,.3,68,true),
+    mk("Pflegedienstleitung (m/w/d)","Sozialstation (Beispiel)",17,"Ambulant",null,0,null,null,.3,57,false)]};
+}
+$("again").addEventListener("click",()=>{go(0);$("anfrage").scrollIntoView()});
+$("yr").textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
