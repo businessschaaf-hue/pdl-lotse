@@ -36,7 +36,21 @@ Danach läuft die Seite unter http://localhost:3000.
 
 Läuft der Server hinter einem Firmen-Proxy, starten Sie ihn mit `NODE_USE_ENV_PROXY=1` (Node 22.21 oder neuer).
 
-## Hosten
+## Online stellen mit Render (empfohlen)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/businessschaaf-hue/pdl-lotse)
+
+1. Bei render.com anmelden und GitHub verbinden.
+2. Den Button oben klicken (oder: New → Blueprint → `pdl-lotse` wählen).
+3. Render fragt nach den Schlüsseln. Leere Felder sind erlaubt, dann läuft die Suche nur mit der Arbeitsagentur.
+4. „Apply“ klicken. Nach 1–2 Minuten ist die Seite unter `https://pdl-lotse.onrender.com` (oder ähnlich) erreichbar.
+5. Eigene Domain: im Dienst unter Settings → Custom Domains eintragen und den angezeigten DNS-Eintrag bei Ihrem Domain-Anbieter setzen.
+
+Die Datei `render.yaml` richtet einen Server in Frankfurt mit 1 GB dauerhaftem Speicher für `data/leads.jsonl` ein. Dafür braucht es den Tarif „Starter“. Im kostenlosen Tarif gehen gespeicherte Leads bei jedem Neustart verloren. Wer kostenlos starten will, ändert in `render.yaml` `plan: free`, entfernt den Abschnitt `disk` und trägt unbedingt `LEAD_WEBHOOK` ein.
+
+Die Leads holen Sie im Render-Dashboard unter Shell mit `cat data/leads.jsonl`, oder bequemer über `LEAD_WEBHOOK` direkt in Ihr CRM oder eine Tabelle (z. B. Make oder Zapier → Google Sheets).
+
+## Andere Hoster
 
 Jeder Anbieter, der Node-Apps ausführt, z. B. Render, Railway, Fly.io, Hetzner oder ein eigener Server.
 

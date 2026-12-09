@@ -1,0 +1,26 @@
+# Render Blueprint: richtet den PDL-Lotse-Server automatisch ein.
+# In Render: New > Blueprint > dieses Repository wählen.
+services:
+  - type: web
+    name: pdl-lotse
+    runtime: node
+    region: frankfurt
+    plan: starter            # nötig für den dauerhaften Speicher der Leads
+    buildCommand: "true"     # keine Pakete zu installieren
+    startCommand: node server.js
+    healthCheckPath: /
+    disk:
+      name: leads
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GOOGLE_PLACES_KEY
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: LEAD_WEBHOOK
+        sync: false
